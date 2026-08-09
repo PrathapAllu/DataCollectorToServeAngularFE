@@ -1,4 +1,5 @@
 using DataCollector.Server.Hubs;
+using DataCollector.Server.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +9,9 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddSignalR();
+builder.Services.AddHttpClient();
+builder.Services.AddHostedService<WeatherPollingService>();
+
 
 var app = builder.Build();
 
