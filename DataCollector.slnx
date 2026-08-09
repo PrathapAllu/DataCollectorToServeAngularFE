@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="datacollector.client/datacollector.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="DataCollector.Server/DataCollector.Server.csproj" />
+</Solution>
