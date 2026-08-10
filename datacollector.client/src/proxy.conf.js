@@ -7,9 +7,13 @@ const PROXY_CONFIG = [
   {
     context: [
       "/weatherforecast",
+      "/cities",
+      "/weather",
+      "/hubs",
     ],
     target,
-    secure: false
+    secure: false,
+    ws: true
   }
 ]
 

@@ -1,24 +1,28 @@
-﻿<h1 id="tableLabel">Weather forecast</h1>
+﻿<h1 id="tableLabel">Weather Monitor</h1>
 
-<p>This component demonstrates fetching data from the server.</p>
+<p>Showing the latest live reading as it arrives (city rotates automatically every 10 seconds).</p>
 
-<p *ngIf="!forecasts"><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationangular">https://aka.ms/jspsintegrationangular</a> for more details.</em></p>
+<div>
+    <table *ngIf="latestReading; else noReading">
+        <thead>
+            <tr>
+                <th>City</th>
+                <th>Temperature (°C)</th>
+                <th>Status</th>
+                <th>Last Updated</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ latestReading.city }}</td>
+                <td>{{ latestReading.temperature }}</td>
+                <td>{{ latestReading.status }}</td>
+                <td>{{ latestReading.timestamp | date:'medium' }}</td>
+            </tr>
+        </tbody>
+    </table>
 
-<table *ngIf="forecasts">
-    <thead>
-        <tr>
-            <th>Date</th>
-            <th>Temp. (C)</th>
-            <th>Temp. (F)</th>
-            <th>Summary</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr *ngFor="let forecast of forecasts">
-            <td>{{ forecast.date }}</td>
-            <td>{{ forecast.temperatureC }}</td>
-            <td>{{ forecast.temperatureF }}</td>
-            <td>{{ forecast.summary }}</td>
-        </tr>
-    </tbody>
-</table>
+    <ng-template #noReading>
+        <p><em>Waiting for a reading...</em></p>
+    </ng-template>
+</div>

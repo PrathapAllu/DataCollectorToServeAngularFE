@@ -1,5 +1,7 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { WeatherService } from './services/weather.service';
+import { WeatherReading } from './models/weather-reading';
 
 @Component({
   selector: 'app-root',
@@ -7,24 +9,20 @@ import { Component, signal } from '@angular/core';
   standalone: false,
   styleUrl: './app.css'
 })
-export class App implements OnInit {
-  public forecasts: WeatherForecast[] = [];
+export class App implements OnInit, OnDestroy {
+  public latestReading: WeatherReading | null = null;
 
-  constructor(private http: HttpClient) {}
+  private readingSubscription: Subscription | null = null;
+
+  constructor(private weatherService: WeatherService) {}
 
   ngOnInit() {
-    this.getForecasts();
+    this.readingSubscription = this.weatherService.readings$
+      .subscribe(reading => this.latestReading = reading);
   }
 
-  getForecasts() {
-    this.http.get<WeatherForecast[]>('/weatherforecast').subscribe(
-      (result) => {
-        this.forecasts = result;
-      },
-      (error) => {
-        console.error(error);
-      }
-    );
+  ngOnDestroy() {
+    this.readingSubscription?.unsubscribe();
   }
 
   protected readonly title = signal('datacollector.client');
